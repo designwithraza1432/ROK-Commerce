@@ -1,0 +1,8 @@
+{
+  "name": "ROK Commerce",
+  "description": "ROK Commerce — Trusted Pakistani online store for electronics, smart projectors, kitchen appliances, health & beauty, and everyday essentials with Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
