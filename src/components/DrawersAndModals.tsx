@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   CheckCircle2,
@@ -41,6 +41,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onToggleWishlist,
 }) => {
   const [qty, setQty] = useState(1);
+
+  useEffect(() => {
+    if (product) {
+      setQty(1);
+    }
+  }, [product]);
 
   return (
     <AnimatePresence>
@@ -225,6 +231,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setStep('cart');
+      setErrors({});
+    }
+  }, [open]);
 
   const summary = calculateCartSummary(cart);
 

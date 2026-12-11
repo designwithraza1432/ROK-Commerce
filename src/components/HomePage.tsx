@@ -71,12 +71,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const trendingProducts = PRODUCTS.filter((p) => p.sections.includes('trending')).slice(0, 5);
   const electronicsProducts = [
-    PRODUCTS.find((p) => p.id === 'mercusys-mw300re')!,
-    PRODUCTS.find((p) => p.id === 'silver-crest-stove')!,
-    PRODUCTS.find((p) => p.id === '6-blade-juicer')!,
-    PRODUCTS.find((p) => p.id === 'atta-dough-maker')!,
-    PRODUCTS.find((p) => p.id === 'national-masala-grinder')!,
-  ];
+    PRODUCTS.find((p) => p.id === 'mercusys-mw300re'),
+    PRODUCTS.find((p) => p.id === 'silver-crest-stove'),
+    PRODUCTS.find((p) => p.id === '6-blade-juicer'),
+    PRODUCTS.find((p) => p.id === 'atta-dough-maker'),
+    PRODUCTS.find((p) => p.id === 'national-masala-grinder'),
+  ].filter((p): p is Product => Boolean(p));
   const healthProducts = PRODUCTS.filter((p) => p.sections.includes('health')).slice(0, 5);
 
   const handleOpenCategory = (cat: CategoryName) => {

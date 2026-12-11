@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, Grid2x2, Grid3x3, LayoutGrid, List } from 'lucide-react';
 import { ARCHIVE_MONTHS, PRODUCTS, SHOP_TAGS, STORE_CATEGORIES } from '../data/catalog';
 import type {
@@ -48,6 +48,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [sortBy, setSortBy] = useState<SortOption>('default');
   const [viewMode, setViewMode] = useState<ShopViewMode>('grid-4');
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery]);
 
   const filteredProducts = useMemo(() => {
     return filterAndSortProducts(PRODUCTS, {
